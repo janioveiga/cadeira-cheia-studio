@@ -1,27 +1,13 @@
-import { useMemo, useState, type CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 import {
   Bookmark,
   ChevronLeft,
   ChevronRight,
   Heart,
   MoveHorizontal,
-  X,
 } from 'lucide-react';
-import {
-  NICHE_SHOWCASES,
-  STUDIO_CONFIG,
-  type NicheId,
-  type NormalizedBusiness,
-} from '../config/studio';
+import { BARBER_SHOWCASE, STUDIO_CONFIG } from '../config/studio';
 import { BarberChairEmblem } from './BarberChairEmblem';
-
-interface TransformationShowcaseProps {
-  niche: NicheId;
-  onNicheChange: (niche: NicheId) => void;
-  businessInput: string;
-  onBusinessInputChange: (value: string) => void;
-  normalizedBusiness: NormalizedBusiness | null;
-}
 
 const SLIDE_COUNT = 3;
 
@@ -36,63 +22,14 @@ const LEGIBILITY_SCRIM_STYLE: CSSProperties = {
     'linear-gradient(to top, rgba(15,42,35,0.94) 0%, rgba(15,42,35,0.64) 68%, rgba(15,42,35,0) 100%)',
 };
 
-function getMonogram(displayName: string): string {
-  const trimmed = displayName.trim();
-  if (!trimmed.includes(' ')) {
-    return '@';
-  }
-  const words = trimmed
-    .replace(/[^a-zA-ZÀ-ÿ0-9\s]/g, ' ')
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean);
-  if (words.length < 2) return '@';
-  return `${words[0][0] ?? ''}${words[1][0] ?? ''}`.toUpperCase();
-}
-
-export function TransformationShowcase({
-  niche,
-  onNicheChange,
-  businessInput,
-  onBusinessInputChange,
-  normalizedBusiness,
-}: TransformationShowcaseProps) {
+export function TransformationShowcase() {
   const [sliderPos, setSliderPos] = useState<number>(50);
   const [slideIndex, setSlideIndex] = useState<number>(0);
-  const [likedByNiche, setLikedByNiche] = useState<Record<NicheId, boolean>>({
-    barbearia: false,
-    estetica: false,
-  });
-  const [savedByNiche, setSavedByNiche] = useState<Record<NicheId, boolean>>({
-    barbearia: false,
-    estetica: false,
-  });
+  const [liked, setLiked] = useState<boolean>(false);
+  const [saved, setSaved] = useState<boolean>(false);
   const [captionExpanded, setCaptionExpanded] = useState<boolean>(false);
 
-  const showcase = NICHE_SHOWCASES[niche];
-  const activeBusiness = normalizedBusiness ?? showcase.defaultBusiness;
-  const isCustomPreview = normalizedBusiness !== null;
-
-  const caption = useMemo(
-    () => showcase.buildCaption(activeBusiness),
-    [showcase, activeBusiness],
-  );
-
-  const isLiked = likedByNiche[niche];
-  const isSaved = savedByNiche[niche];
-  const likeCount = showcase.initialLikes + (isLiked ? 1 : 0);
-  const monogram = getMonogram(activeBusiness.displayName);
-
-  const handleSelectNiche = (next: NicheId) => {
-    if (next === niche) return;
-    onNicheChange(next);
-    setSlideIndex(0);
-    setCaptionExpanded(false);
-  };
-
-  const handleBusinessChange = (raw: string) => {
-    onBusinessInputChange(raw.replace(/^[\s@]+/, ''));
-  };
+  const likeCount = BARBER_SHOWCASE.initialLikes + (liked ? 1 : 0);
 
   const handlePrevSlide = () => {
     setSlideIndex((prev) => (prev - 1 + SLIDE_COUNT) % SLIDE_COUNT);
@@ -108,11 +45,11 @@ export function TransformationShowcase({
     <section
       id="vitrine"
       aria-labelledby="vitrine-heading"
-      className="scroll-mt-20 border-t border-[#F5F3EE]/10 bg-[#121212] py-14 lg:py-16"
+      className="scroll-mt-20 border-t border-[#F5F3EE]/10 bg-[#121212] py-16 lg:py-20"
     >
       <div className="mx-auto max-w-5xl px-5 sm:px-8 lg:px-10">
-        {/* Cabeçalho enxuto */}
-        <div className="reveal-item">
+        {/* Cabeçalho centralizado */}
+        <div className="reveal-item mx-auto max-w-xl text-center">
           <p className="text-[0.72rem] font-semibold tracking-[0.18em] text-[#C9975E] uppercase">
             Na prática
           </p>
@@ -124,96 +61,19 @@ export function TransformationShowcase({
           </h2>
         </div>
 
-        {/* Barra minimalista: abas underline + input @ discreto */}
-        <div className="reveal-item mt-6 flex flex-col gap-5 border-b border-[#F5F3EE]/12 pb-4 sm:flex-row sm:items-end sm:justify-between">
-          <div
-            role="tablist"
-            aria-label="Escolha o segmento da vitrine"
-            className="flex items-center gap-7 border-b border-[#F5F3EE]/12 sm:border-b-0"
-          >
-            {(['barbearia', 'estetica'] as const).map((id) => {
-              const active = niche === id;
-              return (
-                <button
-                  key={id}
-                  id={`tab-${id}`}
-                  role="tab"
-                  type="button"
-                  aria-selected={active}
-                  aria-controls="vitrine-panel"
-                  onClick={() => handleSelectNiche(id)}
-                  className={`-mb-px cursor-pointer border-b-2 pb-3 text-[0.92rem] font-semibold transition-colors sm:-mb-[17px] sm:pb-3.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C9975E] ${
-                    active
-                      ? 'border-[#B8864F] text-[#F5F3EE]'
-                      : 'border-transparent text-[#F5F3EE]/58 hover:text-[#F5F3EE]/88'
-                  }`}
-                >
-                  {NICHE_SHOWCASES[id].label}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="w-full sm:max-w-xs">
-            <label htmlFor="preview-handle-input" className="sr-only">
-              Seu Instagram (opcional)
-            </label>
-            <div className="relative flex items-center border-b border-[#F5F3EE]/25 pb-1.5 transition-colors focus-within:border-[#B8864F]">
-              <span
-                className="pointer-events-none text-[0.9rem] font-semibold text-[#B8864F]"
-                aria-hidden="true"
-              >
-                @
-              </span>
-              <input
-                id="preview-handle-input"
-                type="text"
-                inputMode="text"
-                autoComplete="off"
-                spellCheck={false}
-                maxLength={48}
-                value={businessInput}
-                onChange={(e) => handleBusinessChange(e.target.value)}
-                placeholder="Seu Instagram (opcional)"
-                className="w-full bg-transparent pr-8 pl-1.5 text-[0.88rem] font-medium text-[#F5F3EE] placeholder:text-[#F5F3EE]/52 focus:outline-none"
-              />
-              {businessInput && (
-                <button
-                  type="button"
-                  onClick={() => onBusinessInputChange('')}
-                  aria-label="Limpar prévia personalizada"
-                  className="absolute right-0 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-[#F5F3EE]/70 transition-colors hover:text-[#F5F3EE] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9975E]"
-                >
-                  <X className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
-              )}
-            </div>
-            {isCustomPreview && (
-              <p className="mt-1.5 truncate text-[0.74rem] font-medium text-[#C9975E]">
-                Prévia com {activeBusiness.handle}
-              </p>
-            )}
-          </div>
-        </div>
-
-        {/* Grade de duas colunas com horizontes 4:5 alinhados */}
-        <div
-          id="vitrine-panel"
-          role="tabpanel"
-          aria-labelledby={`tab-${niche}`}
-          className="mt-7 grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-12"
-        >
-          {/* Esquerda: Presets alinhados à altura do cabeçalho do card direito + Comparador 4:5 */}
-          <div className="reveal-item mx-auto w-full max-w-[390px]">
+        {/* Grade centralizada sem toolbar e com horizontes 4:5 alinhados */}
+        <div className="mx-auto mt-10 grid max-w-4xl grid-cols-1 justify-items-center gap-10 lg:grid-cols-2 lg:gap-12">
+          {/* Esquerda: Comparador Antes / Depois */}
+          <div className="reveal-item w-full max-w-[390px]">
             <div
-              className="flex h-11 items-center justify-center gap-3 lg:h-[58px] lg:justify-start"
+              className="flex h-11 items-center justify-center gap-4 lg:h-[58px]"
               role="group"
               aria-label="Atalhos de comparação"
             >
               {PRESETS.map((preset, idx) => {
                 const active = sliderPos === preset.value;
                 return (
-                  <span key={preset.label} className="inline-flex items-center gap-3">
+                  <span key={preset.label} className="inline-flex items-center gap-4">
                     {idx > 0 && (
                       <span className="text-[#F5F3EE]/25" aria-hidden="true">
                         ·
@@ -242,8 +102,8 @@ export function TransformationShowcase({
               {/* Camada base: Depois */}
               <div className="absolute inset-0">
                 <img
-                  src={showcase.afterImage}
-                  alt={showcase.afterAlt}
+                  src={BARBER_SHOWCASE.afterImage}
+                  alt={BARBER_SHOWCASE.afterAlt}
                   loading="lazy"
                   width={960}
                   height={1280}
@@ -257,16 +117,18 @@ export function TransformationShowcase({
                 />
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 px-5 pb-4 pt-6">
                   <p className="text-[0.6rem] font-semibold tracking-[0.18em] text-[#C9975E] uppercase">
-                    {showcase.cover.eyebrow}
+                    {BARBER_SHOWCASE.comparatorCover.eyebrow}
                   </p>
                   <p className="mt-1 font-display text-[1.42rem] leading-[1.08] font-semibold text-[#F5F3EE] sm:text-[1.6rem]">
-                    {showcase.cover.titleBefore}
-                    <span className="italic text-[#C9975E]">{showcase.cover.titleAccent}</span>
-                    {showcase.cover.titleAfter}
+                    {BARBER_SHOWCASE.comparatorCover.titleBefore}
+                    <span className="italic text-[#C9975E]">
+                      {BARBER_SHOWCASE.comparatorCover.titleAccent}
+                    </span>
+                    {BARBER_SHOWCASE.comparatorCover.titleAfter}
                   </p>
                   <div className="my-2 h-px w-full bg-[#B8864F]/45" />
                   <p className="truncate text-[0.72rem] font-medium text-[#F5F3EE]/88">
-                    {activeBusiness.handle} • {STUDIO_CONFIG.city}
+                    {BARBER_SHOWCASE.handle} • {STUDIO_CONFIG.city}
                   </p>
                 </div>
               </div>
@@ -277,8 +139,8 @@ export function TransformationShowcase({
                 style={{ clipPath: 'inset(0 calc(100% - var(--pos)) 0 0)' }}
               >
                 <img
-                  src={showcase.beforeImage}
-                  alt={showcase.beforeAlt}
+                  src={BARBER_SHOWCASE.beforeImage}
+                  alt={BARBER_SHOWCASE.beforeAlt}
                   loading="lazy"
                   width={960}
                   height={1280}
@@ -287,7 +149,6 @@ export function TransformationShowcase({
                 />
               </div>
 
-              {/* Rótulos curtos sem colisão em qualquer viewport */}
               <span
                 className={`pointer-events-none absolute top-3 left-3 z-10 rounded-full bg-[#121212]/80 px-2.5 py-1 text-[0.64rem] font-semibold tracking-[0.08em] text-[#F5F3EE] uppercase transition-opacity ${
                   sliderPos < 14 ? 'opacity-20' : 'opacity-100'
@@ -303,7 +164,6 @@ export function TransformationShowcase({
                 Depois
               </span>
 
-              {/* Linha divisória sólida e puxador plano */}
               <div
                 className="pointer-events-none absolute inset-y-0 z-20 -ml-px w-[2px] bg-[#B8864F]"
                 style={{ left: 'var(--pos)' }}
@@ -328,41 +188,37 @@ export function TransformationShowcase({
             </div>
           </div>
 
-          {/* Direita: Carrossel plano do Instagram com controles fora do palco 4:5 */}
-          <div className="reveal-item mx-auto w-full max-w-[390px]">
+          {/* Direita: Carrossel plano do Instagram com manchetes distintas */}
+          <div className="reveal-item w-full max-w-[390px]">
             <article className="overflow-hidden rounded-xl border border-[#F5F3EE]/12 bg-[#0F2A23]">
-              {/* Cabeçalho compacto de 57px (+1px border = 58px alinhado ao bar esquerdo) */}
               <div className="flex h-[57px] items-center justify-between gap-3 border-b border-[#F5F3EE]/10 px-4">
                 <div className="flex min-w-0 items-center gap-2.5">
                   <div
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#B8864F]/55 bg-[#173A30] font-display font-bold text-[#C9975E] ${
-                      monogram === '@' ? 'text-[0.95rem] leading-none' : 'text-[0.74rem]'
-                    }`}
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#B8864F]/55 bg-[#173A30] font-display text-[0.74rem] font-bold text-[#C9975E]"
                     aria-hidden="true"
                   >
-                    {monogram}
+                    {BARBER_SHOWCASE.monogram}
                   </div>
                   <p className="truncate text-[0.84rem] font-semibold text-[#F5F3EE]">
-                    {activeBusiness.displayName}
+                    {BARBER_SHOWCASE.businessName}
                   </p>
                 </div>
-                <span className="max-w-[8.5rem] shrink-0 truncate text-[0.74rem] font-medium text-[#C9975E]">
-                  {activeBusiness.handle}
+                <span className="shrink-0 text-[0.74rem] font-medium text-[#C9975E]">
+                  {BARBER_SHOWCASE.handle}
                 </span>
               </div>
 
-              {/* Palco limpo 4:5 sem setas sobrepostas */}
               <div
                 className="relative aspect-[4/5] w-full overflow-hidden bg-[#121212]"
                 role="region"
                 aria-roledescription="carrossel"
-                aria-label={`Prévia de carrossel com 3 slides para ${activeBusiness.displayName}`}
+                aria-label={`Prévia de carrossel com 3 slides para ${BARBER_SHOWCASE.businessName}`}
               >
                 {slideIndex === 0 && (
                   <div className="relative h-full w-full">
                     <img
-                      src={showcase.afterImage}
-                      alt={`Prévia da capa do carrossel para ${activeBusiness.displayName}`}
+                      src={BARBER_SHOWCASE.afterImage}
+                      alt={`Prévia da capa do carrossel para ${BARBER_SHOWCASE.businessName}`}
                       loading="lazy"
                       width={960}
                       height={1280}
@@ -375,18 +231,18 @@ export function TransformationShowcase({
                     />
                     <div className="absolute inset-x-0 bottom-0 px-5 pb-4 pt-6">
                       <p className="text-[0.6rem] font-semibold tracking-[0.18em] text-[#C9975E] uppercase">
-                        {showcase.cover.eyebrow}
+                        {BARBER_SHOWCASE.carouselCover.eyebrow}
                       </p>
                       <p className="mt-1 font-display text-[1.42rem] leading-[1.08] font-semibold text-[#F5F3EE] sm:text-[1.6rem]">
-                        {showcase.cover.titleBefore}
+                        {BARBER_SHOWCASE.carouselCover.titleBefore}
                         <span className="italic text-[#C9975E]">
-                          {showcase.cover.titleAccent}
+                          {BARBER_SHOWCASE.carouselCover.titleAccent}
                         </span>
-                        {showcase.cover.titleAfter}
+                        {BARBER_SHOWCASE.carouselCover.titleAfter}
                       </p>
                       <div className="my-2 h-px w-full bg-[#B8864F]/45" />
                       <p className="truncate text-[0.72rem] font-medium text-[#F5F3EE]/88">
-                        {activeBusiness.handle} • {STUDIO_CONFIG.city}
+                        {BARBER_SHOWCASE.handle} • {STUDIO_CONFIG.city}
                       </p>
                     </div>
                   </div>
@@ -395,17 +251,17 @@ export function TransformationShowcase({
                 {slideIndex === 1 && (
                   <div className="flex h-full w-full flex-col justify-end bg-[#0F2A23] p-7 sm:p-8">
                     <p className="text-[0.64rem] font-semibold tracking-[0.2em] text-[#C9975E] uppercase">
-                      {showcase.slide2.eyebrow}
+                      {BARBER_SHOWCASE.slide2.eyebrow}
                     </p>
                     <p className="mt-2.5 font-display text-[1.95rem] leading-[1.06] font-semibold text-[#F5F3EE] sm:text-[2.15rem]">
-                      {showcase.slide2.titleBefore}
+                      {BARBER_SHOWCASE.slide2.titleBefore}
                       <span className="text-[#C9975E]">
-                        {showcase.slide2.titleAccent}
+                        {BARBER_SHOWCASE.slide2.titleAccent}
                       </span>
-                      {showcase.slide2.titleAfter}
+                      {BARBER_SHOWCASE.slide2.titleAfter}
                     </p>
                     <ol className="mt-5 space-y-2.5 text-[0.98rem] font-medium text-[#F5F3EE]/90 sm:text-[1.04rem]">
-                      {showcase.slide2.points.map((point, idx) => (
+                      {BARBER_SHOWCASE.slide2.points.map((point, idx) => (
                         <li key={point} className="flex items-baseline gap-2.5">
                           <span className="font-semibold text-[#C9975E] tabular-nums">
                             {idx + 1}.
@@ -416,7 +272,7 @@ export function TransformationShowcase({
                     </ol>
                     <div className="mt-6 mb-3 h-px w-full bg-[#F5F3EE]/18" />
                     <p className="truncate text-[0.72rem] font-medium text-[#F5F3EE]/72">
-                      {activeBusiness.displayName} • {STUDIO_CONFIG.city}
+                      {BARBER_SHOWCASE.businessName} • {STUDIO_CONFIG.city}
                     </p>
                   </div>
                 )}
@@ -425,23 +281,23 @@ export function TransformationShowcase({
                   <div className="flex h-full w-full flex-col items-center justify-center bg-[#173A30] p-7 text-center sm:p-9">
                     <BarberChairEmblem className="h-9 w-9 text-[#C9975E]" />
                     <p className="mt-4 text-[0.64rem] font-semibold tracking-[0.2em] text-[#C9975E] uppercase">
-                      {showcase.slide3.eyebrow}
+                      {BARBER_SHOWCASE.slide3.eyebrow}
                     </p>
                     <p className="mt-2 font-display text-[1.82rem] leading-[1.08] font-semibold text-[#F5F3EE] sm:text-[2.05rem]">
-                      {showcase.slide3.titleBefore}
+                      {BARBER_SHOWCASE.slide3.titleBefore}
                       <span className="italic text-[#C9975E]">
-                        {showcase.slide3.titleAccent}
+                        {BARBER_SHOWCASE.slide3.titleAccent}
                       </span>
-                      {showcase.slide3.titleAfter}
+                      {BARBER_SHOWCASE.slide3.titleAfter}
                     </p>
                     <p className="mt-3 max-w-[26ch] text-[0.88rem] leading-[1.55] text-[#F5F3EE]/82">
-                      {showcase.slide3.body}
+                      {BARBER_SHOWCASE.slide3.body}
                     </p>
                     <span className="mt-5 inline-block rounded-full border border-[#B8864F] px-5 py-2 text-[0.76rem] font-semibold text-[#C9975E]">
-                      {showcase.slide3.ctaLabel}
+                      {BARBER_SHOWCASE.slide3.ctaLabel}
                     </span>
                     <p className="mt-5 text-[0.72rem] font-medium text-[#F5F3EE]/70">
-                      {activeBusiness.handle} • {STUDIO_CONFIG.city}
+                      {BARBER_SHOWCASE.handle} • {STUDIO_CONFIG.city}
                     </p>
                   </div>
                 )}
@@ -454,22 +310,19 @@ export function TransformationShowcase({
                 </span>
               </div>
 
-              {/* Barra de ações com navegação < • • • > fora da foto */}
               <div className="px-4 pt-3 pb-4">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex min-w-0 items-center gap-1">
                     <button
                       type="button"
-                      onClick={() =>
-                        setLikedByNiche((prev) => ({ ...prev, [niche]: !prev[niche] }))
-                      }
-                      aria-pressed={isLiked}
-                      aria-label={isLiked ? 'Remover curtida' : 'Curtir prévia'}
+                      onClick={() => setLiked((prev) => !prev)}
+                      aria-pressed={liked}
+                      aria-label={liked ? 'Remover curtida' : 'Curtir prévia'}
                       className="-ml-1.5 inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#F5F3EE] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9975E]"
                     >
                       <Heart
                         className={`h-5 w-5 transition-colors ${
-                          isLiked
+                          liked
                             ? 'fill-[#C9975E] text-[#C9975E]'
                             : 'text-[#F5F3EE]/88 hover:text-[#C9975E]'
                         }`}
@@ -481,7 +334,6 @@ export function TransformationShowcase({
                     </span>
                   </div>
 
-                  {/* Controles < • • • > */}
                   <div className="flex shrink-0 items-center gap-0.5">
                     <button
                       type="button"
@@ -529,16 +381,14 @@ export function TransformationShowcase({
 
                   <button
                     type="button"
-                    onClick={() =>
-                      setSavedByNiche((prev) => ({ ...prev, [niche]: !prev[niche] }))
-                    }
-                    aria-pressed={isSaved}
-                    aria-label={isSaved ? 'Remover dos salvos' : 'Salvar prévia'}
+                    onClick={() => setSaved((prev) => !prev)}
+                    aria-pressed={saved}
+                    aria-label={saved ? 'Remover dos salvos' : 'Salvar prévia'}
                     className="-mr-1.5 inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#F5F3EE] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9975E]"
                   >
                     <Bookmark
                       className={`h-5 w-5 transition-colors ${
-                        isSaved
+                        saved
                           ? 'fill-[#C9975E] text-[#C9975E]'
                           : 'text-[#F5F3EE]/88 hover:text-[#C9975E]'
                       }`}
@@ -550,9 +400,9 @@ export function TransformationShowcase({
                 <div className="mt-2 text-[0.82rem] leading-[1.52] text-[#F5F3EE]/84">
                   <p className={captionExpanded ? 'whitespace-pre-line' : 'line-clamp-2'}>
                     <span className="mr-1.5 font-semibold text-[#F5F3EE]">
-                      {activeBusiness.handle}
+                      {BARBER_SHOWCASE.handle}
                     </span>
-                    {caption}
+                    {BARBER_SHOWCASE.caption}
                   </p>
                   <button
                     type="button"

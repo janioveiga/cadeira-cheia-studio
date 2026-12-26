@@ -5,20 +5,15 @@ export function FaqSection() {
     <section
       id="duvidas"
       aria-labelledby="faq-heading"
-      className="scroll-mt-20 border-t border-[#F5F3EE]/10 bg-[#121212] py-24 sm:py-28"
+      className="scroll-mt-20 border-t border-[#F5F3EE]/10 bg-[#121212] py-20 sm:py-24"
     >
-      <div className="mx-auto max-w-3xl px-5 sm:px-8 lg:px-10">
-        <div className="reveal-item">
-          <p className="text-[0.72rem] font-semibold tracking-[0.18em] text-[#C9975E] uppercase">
-            Dúvidas
-          </p>
-          <h2
-            id="faq-heading"
-            className="mt-2 font-display text-[2rem] leading-[1.12] font-semibold text-[#F5F3EE] sm:text-[2.5rem]"
-          >
-            Perguntas diretas.
-          </h2>
-        </div>
+      <div className="mx-auto max-w-2xl px-5 sm:px-8">
+        <h2
+          id="faq-heading"
+          className="reveal-item text-center font-display text-[2rem] leading-[1.12] font-semibold text-[#F5F3EE] sm:text-[2.45rem]"
+        >
+          Dúvidas
+        </h2>
 
         <div className="reveal-item mt-10 divide-y divide-[#F5F3EE]/12 border-y border-[#F5F3EE]/12">
           {FAQ_ITEMS.map((item) => (
