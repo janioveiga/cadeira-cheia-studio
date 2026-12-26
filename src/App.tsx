@@ -3,6 +3,7 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { TransformationShowcase } from './components/TransformationShowcase';
 import { HowItWorksSection } from './components/HowItWorksSection';
+import { PostPreviewSection } from './components/PostPreviewSection';
 import { OfferAndAudienceSection } from './components/OfferAndAudienceSection';
 import { FaqSection } from './components/FaqSection';
 import { FinalCtaAndFooter } from './components/FinalCtaAndFooter';
@@ -18,12 +19,13 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#0F2A23] text-[#F5F3EE]">
-      <Navbar waUrl={waUrl} />
+      <Navbar />
 
       <main>
         <HeroSection waUrl={waUrl} ctaRef={heroCtaRef} />
         <TransformationShowcase />
         <HowItWorksSection />
+        <PostPreviewSection />
         <OfferAndAudienceSection />
         <FaqSection />
         <FinalCtaAndFooter waUrl={waUrl} />
