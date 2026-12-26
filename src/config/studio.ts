@@ -23,7 +23,6 @@ export interface HowStep {
 export interface ServiceItem {
   number: string;
   label: string;
-  detail: string;
 }
 
 export interface FaqItem {
@@ -35,14 +34,11 @@ export interface FaqItem {
 export interface NicheShowcase {
   id: NicheId;
   label: string;
-  categoryTag: string;
   defaultBusiness: NormalizedBusiness;
   beforeImage: string;
   afterImage: string;
   beforeAlt: string;
   afterAlt: string;
-  beforeCaption: string;
-  afterCaption: string;
   cover: {
     eyebrow: string;
     titleBefore: string;
@@ -71,7 +67,6 @@ export interface NicheShowcase {
 export const STUDIO_CONFIG = {
   brandName: 'Cadeira Cheia Studio',
   city: 'Montes Claros/MG',
-  cityShort: 'Montes Claros',
   whatsappPhone: '5538999999999', // <-- Troque pelo WhatsApp oficial DDD 38
   instagramHandle: '@cadeiracheia.studio',
   instagramUrl: 'https://instagram.com/cadeiracheia.studio',
@@ -94,20 +89,17 @@ export const COPY = {
     {
       number: '01',
       title: '1. Você envia fotos reais',
-      description:
-        'Bateu foto do corte, da barba ou do atendimento no celular? Só mandar direto pelo WhatsApp, sem produção complexa.',
+      description: 'Direto pelo WhatsApp, do jeito que tirou no celular.',
     },
     {
       number: '02',
       title: '2. A gente produz arte e legenda',
-      description:
-        'Direção editorial no padrão da sua marca, recorte estratégico, título forte e legenda escrita para gerar agendamento.',
+      description: 'Arte no padrão da sua marca e legenda pra gerar agenda.',
     },
     {
       number: '03',
       title: '3. Você recebe pronto pra postar',
-      description:
-        'Você aprova e publica no horário certo. Constância semanal sem parar a equipe e sem perder tempo pensando no que postar.',
+      description: 'Só aprovar e postar toda semana, sem perder tempo.',
     },
   ] as const satisfies readonly HowStep[],
   whatWeDo:
@@ -119,38 +111,12 @@ export const COPY = {
 } as const;
 
 export const SERVICES_INDEX: readonly ServiceItem[] = [
-  {
-    number: '01',
-    label: 'Posts e carrosséis',
-    detail: 'Direção editorial com as fotos reais do seu dia\u00A0a\u00A0dia.',
-  },
-  {
-    number: '02',
-    label: 'Legendas',
-    detail: 'Texto direto, humano e pensado para levar o cliente ao WhatsApp.',
-  },
-  {
-    number: '03',
-    label: 'Calendário de postagens',
-    detail: 'Sequência organizada da semana para manter o perfil sempre ativo.',
-  },
-  {
-    number: '04',
-    label: 'Arte avulsa',
-    detail: 'Avisos de agenda, feriados, promoções pontuais e datas especiais.',
-  },
-  {
-    number: '05',
-    label: 'Edição de vídeo curto sob demanda',
-    detail: 'Cortes limpos, ritmo certo e legenda legível para Reels.',
-  },
+  { number: '01', label: 'Posts e carrosséis' },
+  { number: '02', label: 'Legendas' },
+  { number: '03', label: 'Calendário de postagens' },
+  { number: '04', label: 'Arte avulsa' },
+  { number: '05', label: 'Edição de vídeo curto sob demanda' },
 ];
-
-export const AUDIENCE_CHIPS = [
-  'Barbearias',
-  'Estética & Sobrancelhas',
-  'Salões & Clínicas Locais',
-] as const;
 
 const CONTROL_AND_UNSAFE_CHARS_REGEX = /[\u0000-\u001F\u007F"'`<>\\]/g;
 const MULTIPLE_SPACES_REGEX = /\s+/g;
@@ -232,7 +198,6 @@ export const NICHE_SHOWCASES: Record<NicheId, NicheShowcase> = {
   barbearia: {
     id: 'barbearia',
     label: 'Barbearia',
-    categoryTag: 'Corte, barba & acabamento',
     defaultBusiness: {
       displayName: 'Barbearia Dom Duarte',
       handle: '@domduarte.moc',
@@ -243,8 +208,6 @@ export const NICHE_SHOWCASES: Record<NicheId, NicheShowcase> = {
       'Foto simples tirada no celular de um corte masculino degradê sob luz comum da barbearia',
     afterAlt:
       'Retrato editorial de corte masculino degradê finalizado com iluminação quente e contraste sofisticado',
-    beforeCaption: 'ANTES · Foto no celular',
-    afterCaption: 'DEPOIS · Pronto pra postar',
     cover: {
       eyebrow: 'Padrão da cadeira',
       titleBefore: 'O corte que fala ',
@@ -267,17 +230,16 @@ export const NICHE_SHOWCASES: Record<NicheId, NicheShowcase> = {
       titleBefore: 'Sua cadeira ',
       titleAccent: 'garantida',
       titleAfter: '.',
-      body: 'Acabamento preciso na navalha, horário marcado e cuidado real em Montes Claros.',
-      ctaLabel: 'Chame no WhatsApp e reserve seu horário',
+      body: 'Acabamento na navalha e hora marcada em Montes Claros.',
+      ctaLabel: 'Agendar pelo WhatsApp',
     },
     initialLikes: 184,
     buildCaption: (business) =>
-      `Degradê limpo, transição natural e acabamento na navalha — do jeito que quem senta na ${business.displayName} merece.\n\nNão é só cortar o cabelo. É sair pronto pra semana inteira, sem fila e com o horário respeitado.\n\nA agenda da semana já está aberta em Montes Claros/MG. Garanta o seu horário pelo link da bio ou chama no WhatsApp.\n\n${business.handle} · #barbeariamontesclaros #montesclaros #fadebrasil #barbeariaeditorial`,
+      `Degradê limpo e acabamento na navalha na ${business.displayName}. Agenda da semana aberta em Montes Claros/MG — garanta seu horário no WhatsApp.\n\n#barbeariamontesclaros #montesclaros`,
   },
   estetica: {
     id: 'estetica',
     label: 'Estética',
-    categoryTag: 'Sobrancelhas, pele & beleza',
     defaultBusiness: {
       displayName: 'Atelier Lumière Estética',
       handle: '@lumiere.moc',
@@ -288,8 +250,6 @@ export const NICHE_SHOWCASES: Record<NicheId, NicheShowcase> = {
       'Foto simples tirada no celular de um procedimento de estética facial sob luz branca comum',
     afterAlt:
       'Retrato editorial de estética e design de sobrancelhas com iluminação dourada suave em fundo verde profundo',
-    beforeCaption: 'ANTES · Foto no celular',
-    afterCaption: 'DEPOIS · Pronto pra postar',
     cover: {
       eyebrow: 'Cuidado & naturalidade',
       titleBefore: 'Beleza natural em ',
@@ -312,12 +272,12 @@ export const NICHE_SHOWCASES: Record<NicheId, NicheShowcase> = {
       titleBefore: 'Seu horário ',
       titleAccent: 'reservado',
       titleAfter: '.',
-      body: 'Protocolo individualizado com olhar técnico e acabamento leve em Montes Claros.',
-      ctaLabel: 'Consulte horários disponíveis no WhatsApp',
+      body: 'Protocolo individual com acabamento natural em Montes Claros.',
+      ctaLabel: 'Consultar horários no WhatsApp',
     },
     initialLikes: 246,
     buildCaption: (business) =>
-      `Quando o detalhe respeita o formato natural do seu rosto, o resultado não precisa exagerar para chamar atenção.\n\nNa ${business.displayName}, cada sessão começa pela avaliação cuidadosa e termina com acabamento leve e duradouro.\n\nSeparamos os últimos horários desta semana em Montes Claros/MG. Envie uma mensagem para agendar a sua avaliação.\n\n${business.handle} · #esteticamontesclaros #montesclaros #sobrancelhasmoc #belezanatural`,
+      `Acabamento leve que valoriza o formato natural do seu rosto na ${business.displayName}. Últimos horários da semana em Montes Claros/MG — agende pelo WhatsApp.\n\n#esteticamontesclaros #montesclaros`,
   },
 };
 
@@ -326,24 +286,24 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
     id: 'fotos-celular',
     question: 'Preciso ter câmera profissional ou contratar fotógrafo?',
     answer:
-      'Não. As fotos que você já tira no celular depois de cada atendimento são exatamente o material que usamos. A gente orienta enquadramento simples quando quiser evoluir, e transforma o registro real em arte editorial pronta para o feed.',
+      'Não. As fotos tiradas no celular depois de cada atendimento já bastam para criarmos arte pronta para o feed.',
   },
   {
     id: 'tres-posts-gratis',
     question: 'Os 3 posts gratuitos têm algum compromisso ou pegadinha?',
     answer:
-      'Zero compromisso. Você envia 3 fotos reais pelo WhatsApp, nós entregamos as 3 artes com legenda pronta e você avalia o padrão visual direto no seu perfil. Só continua se fizer sentido para a sua rotina.',
+      'Zero compromisso. Você envia 3 fotos pelo WhatsApp, avalia as artes com legenda no seu perfil e só continua se fizer sentido.',
   },
   {
     id: 'prazo-entrega',
     question: 'Em quanto tempo recebo meus posts prontos?',
     answer:
-      'Os 3 posts de teste são entregues em até 48 horas úteis após o envio das fotos e do @ do seu perfil. No acompanhamento semanal, o calendário sai fechado para você só aprovar e postar com tranquilidade.',
+      'Os 3 posts de amostra chegam em até 48 horas úteis após o envio das fotos e do seu @.',
   },
   {
     id: 'barbearia-e-estetica',
     question: 'Vocês atendem só barbearias ou também estética e salões?',
     answer:
-      'Atendemos barbearias, estúdios de estética, sobrancelhas, cílios e salões em Montes Claros/MG. A identidade visual e o tom das legendas se adaptam totalmente ao público e ao posicionamento do seu espaço.',
+      'Atendemos barbearias, estética, sobrancelhas e salões em Montes Claros/MG, com identidade adaptada ao seu negócio.',
   },
 ];

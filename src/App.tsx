@@ -47,7 +47,6 @@ export default function App() {
           businessInput={businessInput}
           onBusinessInputChange={setBusinessInput}
           normalizedBusiness={normalizedBusiness}
-          waUrl={waUrl}
         />
         <HowItWorksSection />
         <OfferAndAudienceSection waUrl={waUrl} />

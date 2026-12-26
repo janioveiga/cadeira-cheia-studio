@@ -32,29 +32,22 @@ export function MobileStickyBar({ waUrl, heroCtaRef }: MobileStickyBarProps) {
 
   return (
     <div
-      className={`fixed inset-x-0 bottom-0 z-40 border-t border-[#B8864F]/30 bg-[#0F2A23]/92 px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] backdrop-blur-md transition-all duration-300 md:hidden ${
-        visible
-          ? 'translate-y-0 opacity-100'
-          : 'pointer-events-none translate-y-full opacity-0'
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-[#B8864F]/30 bg-[#0F2A23] px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] transition-transform duration-200 md:hidden ${
+        visible ? 'translate-y-0' : 'pointer-events-none translate-y-full'
       }`}
       aria-hidden={!visible}
     >
-      <div className="mx-auto flex max-w-md flex-col items-center gap-1.5">
-        <a
-          href={waUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          tabIndex={visible ? 0 : -1}
-          className="cta-gold inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 py-3 text-[0.84rem] font-bold"
-        >
-          <WhatsAppIcon className="h-4.5 w-4.5 shrink-0" />
-          <span>{COPY.cta}</span>
-          <ArrowUpRight className="h-4 w-4 shrink-0 stroke-[2.4]" aria-hidden="true" />
-        </a>
-        <p className="text-[0.68rem] font-medium text-[#F5F3EE]/72">
-          {COPY.note}
-        </p>
-      </div>
+      <a
+        href={waUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        tabIndex={visible ? 0 : -1}
+        className="cta-gold mx-auto flex max-w-md items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 py-3 text-[0.86rem] font-bold"
+      >
+        <WhatsAppIcon className="h-4.5 w-4.5 shrink-0" />
+        <span>{COPY.cta}</span>
+        <ArrowUpRight className="h-4 w-4 shrink-0 stroke-[2.2]" aria-hidden="true" />
+      </a>
     </div>
   );
 }
