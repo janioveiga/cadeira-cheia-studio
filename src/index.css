@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+@theme {
+  --color-emerald-deep: #0F2A23;
+  --color-matte-black: #121212;
+  --color-gold-burnished: #B8864F;
+  --color-gold-bright: #C9975E;
+  --color-gold-bronze: #8C6130;
+  --color-offwhite: #F5F3EE;
+  --color-emerald-support: #173A30;
+  --font-display: "Playfair Display", Georgia, Cambria, serif;
+  --font-sans: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-emerald-deep);
+    color: var(--color-offwhite);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-emerald-deep);
+    color: var(--color-offwhite);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Textura editorial sutil de filme sem bloquear cliques */
+.editorial-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+  opacity: 0.038;
+  pointer-events: none;
+}
+
+/* Botão dourado com brilho metálico sutil no hover */
+.cta-gold {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #C9975E 0%, #B8864F 100%);
+  color: #0F2A23;
+  box-shadow: 0 12px 32px -12px rgba(184, 134, 79, 0.52);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.25s ease;
+}
+
+.cta-gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(245, 243, 238, 0.34) 48%,
+    transparent 74%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.cta-gold:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 16px 38px -10px rgba(201, 151, 94, 0.62);
+  filter: brightness(1.03);
+}
+
+.cta-gold:hover::after {
+  transform: translateX(120%);
+}
+
+.cta-gold:focus-visible {
+  outline: 2px solid #F5F3EE;
+  outline-offset: 3px;
+}
+
+/* Comparador Antes/Depois: range input nativo invisível sobre toda a moldura */
+.comparator-range {
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: ew-resize;
+  z-index: 30;
+  touch-action: pan-y;
+}
+
+/* WebKit/Blink em bloco isolado (nunca combinar com Firefox) */
+.comparator-range::-webkit-slider-runnable-track {
+  inline-size: 100%;
+  block-size: 100%;
+  background: transparent;
+  border: 0;
+}
+
+.comparator-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: 3.5rem;
+  block-size: 100%;
+  background: transparent;
+  border: 0;
+  cursor: ew-resize;
+}
+
+/* Firefox em bloco isolado */
+.comparator-range::-moz-range-track {
+  inline-size: 100%;
+  block-size: 100%;
+  background: transparent;
+  border: 0;
+}
+
+.comparator-range::-moz-range-progress {
+  background: transparent;
+}
+
+.comparator-range::-moz-range-thumb {
+  inline-size: 3.5rem;
+  block-size: 100%;
+  background: transparent;
+  border: 0;
+  cursor: ew-resize;
+}
+
+.comparator-range:focus-visible {
+  outline: 2px solid #C9975E;
+  outline-offset: 4px;
+  border-radius: 0.25rem;
+}
+
+/* Acordeão FAQ nativo com details/summary e ::details-content */
+.faq-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  cursor: pointer;
+}
+
+.faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-summary::before {
+  content: "";
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  flex-shrink: 0;
+  background-color: #C9975E;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+  rotate: -90deg;
+}
+
+details[open] > .faq-summary::before {
+  rotate: 0deg;
+}
+
+.faq-summary:focus-visible {
+  outline: 2px solid #C9975E;
+  outline-offset: 4px;
+  border-radius: 0.25rem;
+}
+
+.faq-item::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.faq-item:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-summary::before {
+    transition: rotate 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .faq-item::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.3s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* Animação de entrada na rolagem (estritamente protegida) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes editorial-reveal {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal-item {
+      animation: editorial-reveal auto cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 34%;
+    }
+  }
+}
+
+/* Fallback seguro controlado por JS (nunca deixa conteúdo invisível se JS falhar) */
+.reveal-item.reveal-fallback-pending {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.reveal-item.reveal-fallback-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .cta-gold,
+  .cta-gold::after,
+  .reveal-item.reveal-fallback-visible {
+    transition: none !important;
+  }
+
+  .reveal-item.reveal-fallback-pending {
+    opacity: 1;
+    transform: none;
+  }
+}
