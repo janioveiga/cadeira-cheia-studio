@@ -21,7 +21,7 @@ export function FinalCtaAndFooter({ waUrl }: FinalCtaAndFooterProps) {
 
           <h2
             id="chamada-final-heading"
-            className="mt-6 text-balance font-display text-[2rem] leading-[1.12] font-semibold text-[#F5F3EE] sm:text-[2.9rem]"
+            className="mt-6 text-balance font-display text-[2rem] leading-[1.12] font-semibold text-[#F5F3EE] sm:text-[2.75rem]"
           >
             Quem chega pelo Instagram precisa{' '}
             <em className="italic text-[#C9975E]">encontrar você.</em>
@@ -31,18 +31,18 @@ export function FinalCtaAndFooter({ waUrl }: FinalCtaAndFooterProps) {
             href={waUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="cta-gold mt-8 inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-3.5 text-[0.88rem] font-bold sm:w-auto sm:gap-2.5 sm:px-9 sm:py-4 sm:text-[0.96rem]"
+            className="cta-gold mt-8 inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 py-3.5 text-[0.95rem] font-semibold sm:w-auto sm:gap-2.5 sm:px-9 sm:py-4 sm:text-[1rem]"
           >
             <WhatsAppIcon className="h-4.5 w-4.5 shrink-0 sm:h-5 sm:w-5" />
             <span>{COPY.cta}</span>
             <ArrowUpRight className="h-4 w-4 shrink-0 stroke-[2.2]" aria-hidden="true" />
           </a>
 
-          <p className="mt-4 text-[0.84rem] text-[#F5F3EE]/72">{COPY.note}</p>
+          <p className="mt-4 text-[0.875rem] text-[#F5F3EE]/82">{COPY.note}</p>
         </div>
       </section>
 
-      <footer className="border-t border-[#F5F3EE]/10 bg-[#121212] pt-10 pb-24 md:pb-10">
+      <footer className="border-t border-[#F5F3EE]/10 bg-[#121212] py-10">
         <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
           <div className="flex items-center justify-center gap-5">
             <span className="h-px flex-1 max-w-[10rem] bg-[#B8864F]/25" aria-hidden="true" />
@@ -50,7 +50,7 @@ export function FinalCtaAndFooter({ waUrl }: FinalCtaAndFooterProps) {
             <span className="h-px flex-1 max-w-[10rem] bg-[#B8864F]/25" aria-hidden="true" />
           </div>
 
-          <p className="mt-5 text-center text-[0.82rem] font-medium text-[#F5F3EE]/72">
+          <p className="mt-5 text-center text-[0.875rem] font-medium text-[#F5F3EE]/85">
             {footerPrefix}
             <a
               href={STUDIO_CONFIG.instagramUrl}

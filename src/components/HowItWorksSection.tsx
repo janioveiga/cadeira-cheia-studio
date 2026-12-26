@@ -19,10 +19,10 @@ export function HowItWorksSection() {
           {COPY.howSteps.map((step) => (
             <li key={step.title} className="reveal-item">
               <div className="mx-auto h-px w-10 bg-[#B8864F]" aria-hidden="true" />
-              <h3 className="mt-5 font-display text-[1.35rem] leading-[1.24] font-semibold text-[#F5F3EE] sm:text-[1.42rem]">
+              <h3 className="mt-5 font-display text-[1.375rem] leading-[1.25] font-semibold text-[#F5F3EE]">
                 {step.title}
               </h3>
-              <p className="mx-auto mt-2.5 max-w-[28ch] text-[0.94rem] leading-[1.6] text-[#F5F3EE]/76">
+              <p className="mx-auto mt-2.5 max-w-[28ch] text-[0.96rem] leading-[1.65] text-[#F5F3EE]/85">
                 {step.description}
               </p>
             </li>

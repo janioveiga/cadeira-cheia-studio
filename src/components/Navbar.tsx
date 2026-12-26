@@ -46,7 +46,7 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="whitespace-nowrap text-[0.84rem] font-medium text-[#F5F3EE]/78 transition-colors hover:text-[#F5F3EE] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C9975E] rounded-sm"
+              className="whitespace-nowrap text-[0.875rem] font-medium text-[#F5F3EE]/85 transition-colors hover:text-[#F5F3EE] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C9975E] rounded-sm"
             >
               {link.label}
             </a>

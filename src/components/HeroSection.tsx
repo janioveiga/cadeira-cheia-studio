@@ -1,14 +1,12 @@
-import type { RefObject } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { COPY } from '../config/studio';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface HeroSectionProps {
   waUrl: string;
-  ctaRef: RefObject<HTMLAnchorElement | null>;
 }
 
-export function HeroSection({ waUrl, ctaRef }: HeroSectionProps) {
+export function HeroSection({ waUrl }: HeroSectionProps) {
   return (
     <section
       id="topo"
@@ -25,11 +23,11 @@ export function HeroSection({ waUrl, ctaRef }: HeroSectionProps) {
       <div className="pointer-events-none absolute inset-0 bg-[#0F2A23]/76" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center px-5 text-center sm:px-8">
-        <p className="text-[0.7rem] font-semibold tracking-[0.16em] text-[#C9975E] uppercase sm:text-[0.74rem]">
+        <p className="text-xs font-semibold tracking-[0.14em] text-[#C9975E] uppercase">
           {COPY.badge}
         </p>
 
-        <h1 className="mt-4 max-w-[15ch] text-balance font-display text-[2.3rem] leading-[1.06] font-semibold tracking-[-0.02em] text-[#F5F3EE] sm:text-[3.5rem] lg:text-[4.25rem]">
+        <h1 className="mt-4 max-w-[15ch] text-balance font-display text-[2.35rem] leading-[1.08] font-semibold text-[#F5F3EE] sm:text-[3.5rem] lg:text-[4.15rem]">
           {COPY.heroTitleBefore}
           <em className="font-semibold italic text-[#C9975E]">
             {COPY.heroTitleAccent}
@@ -37,23 +35,22 @@ export function HeroSection({ waUrl, ctaRef }: HeroSectionProps) {
           {COPY.heroTitleAfter}
         </h1>
 
-        <p className="mt-5 max-w-[46ch] text-[0.98rem] leading-[1.6] text-[#F5F3EE]/86 sm:text-[1.1rem]">
+        <p className="mt-5 max-w-[52ch] text-balance text-[1rem] leading-[1.65] text-[#F5F3EE]/90 sm:text-[1.1rem]">
           {COPY.heroSubtitle}
         </p>
 
         <a
-          ref={ctaRef}
           href={waUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="cta-gold mt-8 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 py-3.5 text-[0.92rem] font-bold sm:gap-2.5 sm:px-9 sm:py-4 sm:text-[0.98rem]"
+          className="cta-gold mt-8 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 py-3.5 text-[0.95rem] font-semibold sm:gap-2.5 sm:px-9 sm:py-4 sm:text-[1rem]"
         >
           <WhatsAppIcon className="h-4.5 w-4.5 shrink-0 sm:h-5 sm:w-5" />
           <span>{COPY.cta}</span>
           <ArrowUpRight className="h-4 w-4 shrink-0 stroke-[2.2]" aria-hidden="true" />
         </a>
 
-        <p className="mt-3.5 text-[0.82rem] text-[#F5F3EE]/76 sm:text-[0.86rem]">
+        <p className="mt-3.5 text-[0.875rem] text-[#F5F3EE]/82">
           {COPY.note}
         </p>
       </div>

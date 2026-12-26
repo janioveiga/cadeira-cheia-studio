@@ -26,34 +26,31 @@ export const STUDIO_CONFIG = {
   instagramUrl: 'https://instagram.com/cadeiracheia.studio',
 } as const;
 
-/**
- * Copy obrigatória preservada literalmente conforme especificação do projeto.
- */
 export const COPY = {
   badge: 'Conteúdo para Barbearias & Estética — Montes Claros/MG',
   heroTitleBefore: 'Sua barbearia posta, mas a ',
   heroTitleAccent: 'cadeira não enche',
   heroTitleAfter: '?',
   heroSubtitle:
-    'A gente transforma as fotos reais do seu trabalho em posts prontos, toda semana. Você registra, a gente transforma.',
+    'Produzimos conteúdo para o seu Instagram toda semana: postagens com calendário, produção de artes e edição de vídeos.',
   cta: 'Testar grátis',
   note: 'Comece com 3 posts gratuitos, sem compromisso.',
   howSteps: [
     {
-      title: '1. Você envia fotos reais',
-      description: 'Direto pelo WhatsApp, do jeito que tirou no celular.',
+      title: '1. Alinhamos seu calendário',
+      description: 'Definimos os temas da semana e o que você quer destacar.',
     },
     {
-      title: '2. A gente produz arte e legenda',
-      description: 'Arte no padrão da sua marca e legenda pra gerar agenda.',
+      title: '2. Produzimos artes e vídeos',
+      description: 'Postagens com identidade própria, legendas e edição de vídeo.',
     },
     {
       title: '3. Você recebe pronto pra postar',
-      description: 'Só aprovar e postar toda semana, sem perder tempo.',
+      description: 'Só aprovar e publicar nos dias certos, sem tomar seu tempo.',
     },
   ] as const satisfies readonly HowStep[],
   whatWeDo:
-    'Posts e carrosséis, legendas, calendário de postagens, arte avulsa e edição de vídeo curto sob demanda.',
+    'Postagens com calendário, produção de artes e edição de vídeos para o seu Instagram.',
   whoIsItFor:
     'Barbearias e estética de Montes Claros que querem constância sem tomar tempo da equipe.',
   finalCta: 'Quem chega pelo Instagram precisa encontrar você.',
@@ -91,13 +88,13 @@ export const BARBER_SHOWCASE = {
     titleAfter: '.',
   },
   slide2: {
-    eyebrow: 'Roteiro editorial',
+    eyebrow: 'Calendário semanal',
     titleBefore: 'O ',
     titleAccent: 'trio',
     titleAfter: ' que funciona',
     points: [
-      'Antes e depois do corte',
-      'Bastidor do atendimento',
+      'Artes de corte e acabamento',
+      'Vídeos curtos editados',
       'Horários livres da semana',
     ],
   },
@@ -116,21 +113,21 @@ export const BARBER_SHOWCASE = {
 
 export const FAQ_ITEMS: readonly FaqItem[] = [
   {
-    id: 'fotos-celular',
-    question: 'Preciso ter câmera profissional?',
+    id: 'materiais',
+    question: 'Preciso mandar material profissional?',
     answer:
-      'Não. As fotos tiradas no celular depois de cada atendimento já bastam para criarmos arte pronta para o feed.',
+      'Não. Fotos e vídeos simples feitos no celular já bastam para montarmos as artes e edições da semana.',
   },
   {
     id: 'prazo-entrega',
-    question: 'Em quanto tempo recebo os 3 posts?',
+    question: 'Em quanto tempo recebo a amostra grátis?',
     answer:
-      'Os 3 posts de amostra chegam em até 48 horas úteis após você enviar as fotos pelo WhatsApp.',
+      'Os 3 posts de teste chegam em até 48 horas úteis pelo WhatsApp.',
   },
   {
     id: 'rotina-semanal',
-    question: 'Como funciona toda semana?',
+    question: 'O que entra na rotina mensal?',
     answer:
-      'Você manda as fotos do que fez na semana; nós devolvemos arte e legenda prontas para aprovar e postar.',
+      'Calendário de postagens, produção de artes, legendas e edição de vídeos curtos entregues prontos para publicar.',
   },
 ];

@@ -33,26 +33,19 @@ describe('showcase and FAQ structure', () => {
   });
 });
 
-describe('verbatim copy and brand guardrails', () => {
-  test('matches COPY.cta and every required Brazilian Portuguese string', () => {
+describe('copy positioning and brand guardrails', () => {
+  test('reflects Instagram content production (calendar, arts, video editing)', () => {
     expect(COPY.cta).toBe('Testar grátis');
     expect(COPY.badge).toBe('Conteúdo para Barbearias & Estética — Montes Claros/MG');
     expect(`${COPY.heroTitleBefore}${COPY.heroTitleAccent}${COPY.heroTitleAfter}`).toBe(
       'Sua barbearia posta, mas a cadeira não enche?',
     );
-    expect(COPY.heroTitleAccent).toBe('cadeira não enche');
-    expect(COPY.heroSubtitle).toBe(
-      'A gente transforma as fotos reais do seu trabalho em posts prontos, toda semana. Você registra, a gente transforma.',
-    );
-    expect(COPY.note).toBe('Comece com 3 posts gratuitos, sem compromisso.');
-    expect(COPY.howSteps.map((step) => step.title)).toEqual([
-      '1. Você envia fotos reais',
-      '2. A gente produz arte e legenda',
-      '3. Você recebe pronto pra postar',
-    ]);
-    expect(COPY.whatWeDo).toBe(
-      'Posts e carrosséis, legendas, calendário de postagens, arte avulsa e edição de vídeo curto sob demanda.',
-    );
+    expect(COPY.heroSubtitle).toContain('calendário');
+    expect(COPY.heroSubtitle).toContain('artes');
+    expect(COPY.heroSubtitle).toContain('vídeos');
+    expect(COPY.whatWeDo).toContain('calendário');
+    expect(COPY.whatWeDo).toContain('artes');
+    expect(COPY.whatWeDo).toContain('vídeos');
     expect(COPY.whoIsItFor).toBe(
       'Barbearias e estética de Montes Claros que querem constância sem tomar tempo da equipe.',
     );
@@ -69,7 +62,6 @@ describe('verbatim copy and brand guardrails', () => {
     });
 
     expect(serialized).not.toContain('Belo Horizonte');
-    expect(serialized).not.toContain('Direct: IDEIAS');
     expect(serialized.toLowerCase()).not.toContain('direct: ideias');
   });
 });

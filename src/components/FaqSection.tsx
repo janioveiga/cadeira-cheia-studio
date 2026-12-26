@@ -10,7 +10,7 @@ export function FaqSection() {
       <div className="mx-auto max-w-2xl px-5 sm:px-8">
         <h2
           id="faq-heading"
-          className="reveal-item text-center font-display text-[2rem] leading-[1.12] font-semibold text-[#F5F3EE] sm:text-[2.45rem]"
+          className="reveal-item text-center font-display text-[2rem] leading-[1.12] font-semibold text-[#F5F3EE] sm:text-[2.5rem]"
         >
           Dúvidas
         </h2>
@@ -18,10 +18,10 @@ export function FaqSection() {
         <div className="reveal-item mt-10 divide-y divide-[#F5F3EE]/12 border-y border-[#F5F3EE]/12">
           {FAQ_ITEMS.map((item) => (
             <details key={item.id} className="faq-item">
-              <summary className="faq-summary py-5 text-[1rem] leading-[1.45] font-semibold text-[#F5F3EE] transition-colors hover:text-[#C9975E] sm:py-6 sm:text-[1.06rem]">
+              <summary className="faq-summary py-5 text-[1.02rem] leading-[1.45] font-semibold text-[#F5F3EE] transition-colors hover:text-[#C9975E] sm:py-6 sm:text-[1.08rem]">
                 <span>{item.question}</span>
               </summary>
-              <div className="pb-5 pl-7.5 pr-2 text-[0.94rem] leading-[1.65] text-[#F5F3EE]/78">
+              <div className="pb-5 pl-7.5 pr-2 text-[0.96rem] leading-[1.65] text-[#F5F3EE]/85">
                 <p>{item.answer}</p>
               </div>
             </details>
