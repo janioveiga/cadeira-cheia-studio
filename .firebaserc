@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "sage-symbol-54flp",
+    "production": "sage-symbol-54flp"
+  }
+}
