@@ -15,7 +15,7 @@ describe('buildWhatsAppUrl', () => {
     expect(url).toBe(
       `https://wa.me/${STUDIO_CONFIG.whatsappPhone}?text=${encodeURIComponent(expectedMessage)}`,
     );
-    expect(url.startsWith('https://wa.me/5538999999999?text=')).toBe(true);
+    expect(url.startsWith('https://wa.me/5538999336404?text=')).toBe(true);
   });
 });
 

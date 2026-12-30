@@ -21,7 +21,7 @@ export interface FaqItem {
 export const STUDIO_CONFIG = {
   brandName: 'Cadeira Cheia Studio',
   city: 'Montes Claros/MG',
-  whatsappPhone: '5538999999999', // <-- Troque pelo WhatsApp oficial DDD 38
+  whatsappPhone: '5538999336404',
   instagramHandle: '@cadeiracheia.studio',
   instagramUrl: 'https://instagram.com/cadeiracheia.studio',
 } as const;
